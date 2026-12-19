@@ -1,0 +1,162 @@
+[
+  {
+    "id": "rag-01",
+    "category": "zh_to_en",
+    "question": "在深圳 275 个电动汽车充电站负荷预测中，Time-MoE 用 LoRA 微调后的参数占比和误差降幅是多少？",
+    "gold_paper_ids": ["2"],
+    "expected_facts": ["0.26%", "21.3%"],
+    "expected_refusal": false
+  },
+  {
+    "id": "rag-02",
+    "category": "zh_to_en",
+    "question": "Building-MoE 是如何解决建筑短期负荷预测与跨建筑迁移问题的？",
+    "gold_paper_ids": ["6"],
+    "expected_facts": ["Building-MoE", "mixture-of-experts", "建筑"],
+    "expected_refusal": false
+  },
+  {
+    "id": "rag-03",
+    "category": "zh_to_en",
+    "question": "哪些研究用时序基础模型改进了变压器负荷预测和过载检测？",
+    "gold_paper_ids": ["8"],
+    "expected_facts": ["变压器", "过载"],
+    "expected_refusal": false
+  },
+  {
+    "id": "rag-04",
+    "category": "zh_to_en",
+    "question": "绿色数据中心制冷负荷预测框架 HyperLoad 采用了什么跨模态思路？",
+    "gold_paper_ids": ["449"],
+    "expected_facts": ["HyperLoad", "数据中心", "制冷"],
+    "expected_refusal": false
+  },
+  {
+    "id": "rag-05",
+    "category": "zh_to_en",
+    "question": "文献库里哪篇论文在罗马尼亚全国用电数据上评测了时间序列模型？",
+    "gold_paper_ids": ["19"],
+    "expected_facts": ["罗马尼亚"],
+    "expected_refusal": false
+  },
+  {
+    "id": "rag-06",
+    "category": "zh_to_en",
+    "question": "在配电网短期负荷预测中，结合多尺度卷积 TCN 增强和多任务微调的大语言模型方法是哪篇？",
+    "gold_paper_ids": ["5"],
+    "expected_facts": ["TCN", "配电网"],
+    "expected_refusal": false
+  },
+  {
+    "id": "rag-07",
+    "category": "zh_to_en",
+    "question": "哪篇论文提出了支持人机交互的交互式负荷预测大语言模型框架？",
+    "gold_paper_ids": ["454"],
+    "expected_facts": ["交互"],
+    "expected_refusal": false
+  },
+  {
+    "id": "rag-08",
+    "category": "zh_to_en",
+    "question": "GPTNLF 面向什么负荷预测任务？它主要解决哪些挑战？",
+    "gold_paper_ids": ["18"],
+    "expected_facts": ["GPTNLF", "净负荷"],
+    "expected_refusal": false
+  },
+  {
+    "id": "rag-09",
+    "category": "zh_to_zh",
+    "question": "CDT-ALLM 跨域时序迁移大语言模型使用了什么投影模块？",
+    "gold_paper_ids": ["127"],
+    "expected_facts": ["门控残差", "CDT-ALLM"],
+    "expected_refusal": false
+  },
+  {
+    "id": "rag-10",
+    "category": "zh_to_zh",
+    "question": "分行业电力负荷预测中选用了哪个具体版本的 TimesFM 时序基础模型进行微调？",
+    "gold_paper_ids": ["129"],
+    "expected_facts": ["TimesFM 2.5", "200M"],
+    "expected_refusal": false
+  },
+  {
+    "id": "rag-11",
+    "category": "zh_to_zh",
+    "question": "有哪篇中文研究把 Chronos 预训练大模型和极限梯度提升机结合起来做负荷预测？",
+    "gold_paper_ids": ["130"],
+    "expected_facts": ["Chronos", "极限梯度提升"],
+    "expected_refusal": false
+  },
+  {
+    "id": "rag-12",
+    "category": "zh_to_zh",
+    "question": "基于 Time-LLM 的综合能源系统负荷预测方法是在哪个大学的数据集上做实验的？",
+    "gold_paper_ids": ["135"],
+    "expected_facts": ["亚利桑那大学", "Time-LLM"],
+    "expected_refusal": false
+  },
+  {
+    "id": "rag-13",
+    "category": "zh_to_zh",
+    "question": "文献中如何用大语言模型构建气象 Agent 来辅助短期负荷预测？",
+    "gold_paper_ids": ["137"],
+    "expected_facts": ["气象", "Agent"],
+    "expected_refusal": false
+  },
+  {
+    "id": "rag-14",
+    "category": "zh_to_zh",
+    "question": "面向电力任务的预训练 LLM 多源异构数据表征学习把电力数据分成了哪 4 类典型形态？",
+    "gold_paper_ids": ["477"],
+    "expected_facts": ["断面量测", "时间序列", "图结构", "文本描述"],
+    "expected_refusal": false
+  },
+  {
+    "id": "rag-15",
+    "category": "en_exact",
+    "question": "Which study benchmarks Chronos, TimesFM, and Time-MoE against trained-from-scratch Transformers for household STLF?",
+    "gold_paper_ids": ["1"],
+    "expected_facts": ["Chronos", "TimesFM", "Time-MoE"],
+    "expected_refusal": false
+  },
+  {
+    "id": "rag-16",
+    "category": "en_exact",
+    "question": "Which paper applies partial unfreezing and LoRA to GPT-style foundation models on the AEP_hourly dataset?",
+    "gold_paper_ids": ["3"],
+    "expected_facts": ["AEP_hourly", "LoRA"],
+    "expected_refusal": false
+  },
+  {
+    "id": "rag-17",
+    "category": "en_exact",
+    "question": "What paper evaluates Time Series Foundation Models for energy load forecasting on consumer hardware?",
+    "gold_paper_ids": ["447"],
+    "expected_facts": ["zero-shot", "硬件"],
+    "expected_refusal": false
+  },
+  {
+    "id": "rag-18",
+    "category": "en_exact",
+    "question": "Which study evaluates whether Time Series Foundation Models can effectively leverage exogenous features for electricity demand forecasting?",
+    "gold_paper_ids": ["448"],
+    "expected_facts": ["外生", "exogenous"],
+    "expected_refusal": false
+  },
+  {
+    "id": "rag-19",
+    "category": "out_of_corpus_refusal",
+    "question": "文献库中关于火星基地核聚变电站的量子纠缠负荷预测模型，其 MAE 误差降低了多少？",
+    "gold_paper_ids": [],
+    "expected_facts": [],
+    "expected_refusal": true
+  },
+  {
+    "id": "rag-20",
+    "category": "out_of_corpus_refusal",
+    "question": "文献库里哪篇论文使用大语言模型做加密货币高频套利交易并公布了年化收益率？",
+    "gold_paper_ids": [],
+    "expected_facts": [],
+    "expected_refusal": true
+  }
+]

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScholarAgent · 科研文献深检与 RAG 综述工作台</title>
+  <style>
+    :root {
+      --theme: #1e5f4b;
+      --theme-light: #e8f3ef;
+      --ink: #1c2422;
+      --muted: #5b6a66;
+      --bg: #f6f8f7;
+      --card: #ffffff;
+      --border: #dce5e1;
+      --ok: #137a52;
+      --warn: #b45309;
+      --err: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    header { background: var(--theme); color: #fff; padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font-size: 20px; letter-spacing: 0.3px; }
+    header p { margin: 4px 0 0; font-size: 13px; opacity: 0.88; }
+    .container { max-width: 1120px; margin: 20px auto; padding: 0 16px 40px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn { border: 1px solid var(--border); background: var(--card); color: var(--ink); padding: 9px 16px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px; }
+    .tab-btn.active { background: var(--theme); color: #fff; border-color: var(--theme); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 26px; font-weight: 700; color: var(--theme); margin: 4px 0; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    input[type="text"], select { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; flex: 1; min-width: 240px; }
+    button.primary { background: var(--theme); color: #fff; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px; }
+    button.secondary { background: var(--theme-light); color: var(--theme); border: 1px solid #c5dfd6; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    .chip { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-right: 6px; }
+    .chip.ok { background: #e3f7ee; color: var(--ok); }
+    .chip.warn { background: #fef3c7; color: var(--warn); }
+    .chip.err { background: #fee2e2; color: var(--err); }
+    .chip.tag { background: var(--theme-light); color: var(--theme); }
+    .hit-card { border-left: 3px solid var(--theme); background: #fbfdfc; padding: 10px 12px; border-radius: 6px; margin-top: 10px; }
+    .answer-box { background: #f3f9f6; border: 1px solid #c7e2d8; border-radius: 10px; padding: 14px 16px; white-space: pre-wrap; margin-top: 12px; font-size: 14.5px; }
+    .sample-q { background: #fff; border: 1px dashed var(--border); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; cursor: pointer; color: var(--theme); }
+    .sample-q:hover { background: var(--theme-light); }
+    pre { background: #16211d; color: #e2f1eb; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 12.5px; }
+    .hitl-item { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #fff; }
+    .hitl-actions button { margin-right: 6px; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-weight: 600; }
+    .hitl-actions button.chosen { background: var(--theme); color: #fff; border-color: var(--theme); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>ScholarAgent · 科研文献深检、筛选与 RAG 综述工作台</h1>
+      <p>源自「超星杯」研究生信息检索大赛省一等奖方法论 · 8 源 990→746 去重 · A/B/C/D 人机协同筛选 · 97 篇核心文献混合 RAG</p>
+    </div>
+    <span class="chip ok" id="healthBadge">连接中…</span>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('rag')">① 核心文献 RAG 问答与溯源</button>
+      <button class="tab-btn" onclick="switchTab('search')">② 检索规划 Agent（S1→S3）</button>
+      <button class="tab-btn" onclick="switchTab('hitl')">③ B 类边界人工复核（HITL）</button>
+      <button class="tab-btn" onclick="switchTab('overview')">④ 全链路数据与清洗评测</button>
+    </div>
+
+    <!-- Tab 1: RAG QA -->
+    <section id="tab-rag" class="panel active">
+      <div class="card">
+        <div class="row">
+          <input id="ragInput" type="text" placeholder="输入中文或英文学术问题（如：深圳 275 个充电站用 Time-MoE 微调后误差降了多少？）" />
+          <select id="ragMode" style="flex:0 0 210px; min-width:170px;">
+            <option value="hybrid">Hybrid（双语改写+BM25+向量+RRF）</option>
+            <option value="bm25">Baseline（纯 BM25 关键词）</option>
+            <option value="vector">纯本地向量余弦相似度</option>
+          </select>
+          <button class="secondary" id="btnSearchOnly" onclick="runRagSearch()">仅看召回</button>
+          <button class="primary" id="btnAskRag" onclick="runRagAsk()">RAG 问答 + 引用核验</button>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <span style="font-size:12px; color:var(--muted);">快捷示例：</span>
+          <button class="sample-q" onclick="fillRag('在深圳 275 个电动汽车充电站负荷预测中，Time-MoE 用 LoRA 微调后的参数占比和误差降幅是多少？')">中文问英文：深圳 EV 充电站</button>
+          <button class="sample-q" onclick="fillRag('分行业电力负荷预测中选用了哪个具体版本的 TimesFM 时序基础模型进行微调？')">中文问中文：TimesFM 2.5</button>
+          <button class="sample-q" onclick="fillRag('绿色数据中心制冷负荷预测框架 HyperLoad 采用了什么跨模态思路？')">跨语种：HyperLoad</button>
+          <button class="sample-q" onclick="fillRag('文献库中关于火星基地核聚变电站的量子纠缠负荷预测模型误差降低了多少？')">防幻觉拒答测试</button>
+        </div>
+        <div id="ragOutput"></div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Search Agent -->
+    <section id="tab-search" class="panel">
+      <div class="card">
+        <div class="row">
+          <input id="topicInput" type="text" value="大模型赋能电力负荷预测" placeholder="输入科研课题" />
+          <button class="secondary" onclick="runSearchAgent(true)">加载已保存演示轨迹</button>
+          <button class="primary" id="btnRunSearch" onclick="runSearchAgent(false)">实时运行检索规划 Agent</button>
+        </div>
+        <div id="searchOutput" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: HITL -->
+    <section id="tab-hitl" class="panel">
+      <div class="card">
+        <h3 style="margin:0 0 6px;">Human-in-the-Loop 边界样本人工裁定台</h3>
+        <p style="margin:0; font-size:13.5px; color:var(--muted);">
+          两轮筛选 Agent 自动筛除高置信度 C/D 并保留高置信度 A，仅将边界模糊的 <b>B 类样本</b>挂起交给研究者裁定（60 篇实测仅需人工看 5 篇，省力 <b>91.7%</b>，Recall 达 <b>100%</b>）。下方为原比赛 B 类边界样本，点击按钮可实时比对人工最终标准答案：
+        </p>
+      </div>
+      <div id="hitlList"></div>
+    </section>
+
+    <!-- Tab 4: Overview -->
+    <section id="tab-overview" class="panel">
+      <div class="grid-4" id="kpiGrid"></div>
+      <div class="card">
+        <h3 style="margin:0 0 8px;">Step 1 真实脏数据清洗发现（990 → 746）</h3>
+        <ul style="margin:0; padding-left:18px; font-size:14px;">
+          <li><b>过滤 290 条伪 DOI</b>：拦截中文库把 82 篇「硕士」、35 篇「博士」及错位文本写入 `doi` 列，避免朴素去重发生 82→1 灾难性误合并（Group F1 由 91.30% 提至 <b>99.80%</b>）。</li>
+          <li><b>抢救 155 篇列错位摘要</b>：自动恢复万方导出中被挤进 `doi` 列的完整摘要，并截断修复 1 条 638KB 制表符串行污染摘要。</li>
+          <li><b>三级去重额外捕获 OCR 错别字重复</b>：不仅合并 `RSynLLM` SSRN 预印本与正式版，还揪出维普 OCR 错字母重复论文（`ECM-GLPO-TLB` vs `ECM-CLPO-TLB`，同作者王震同摘要）。</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function switchTab(name) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      event.target.classList.add('active');
+      document.getElementById('tab-' + name).classList.add('active');
+    }
+
+    function fillRag(q) {
+      document.getElementById('ragInput').value = q;
+      runRagSearch();
+    }
+
+    function renderHits(hits, expanded, mode) {
+      const chips = `<div style="margin-top:12px; font-size:12.5px; color:var(--muted);">
+        <span class="chip tag">模式: ${mode}</span>
+        <span>实际检索词：<code>${escapeHtml(expanded)}</code></span>
+      </div>`;
+      const cards = hits.map((h, i) => `
+        <div class="hit-card">
+          <div><b>Top ${i+1} · [#${h.paper_id}] ${escapeHtml(h.title)}</b></div>
+          <div style="font-size:12px; color:var(--muted); margin:3px 0;">
+            年份：${h.year || '未知'} | 来源：${escapeHtml(h.sources)} | 得分：${h.score} | BM25排名：#${h.bm25_rank} | 向量排名：#${h.vector_rank}
+          </div>
+          <div style="font-size:13px; color:#2b3633;">${escapeHtml(h.snippet.slice(0, 280))}${h.snippet.length > 280 ? '…' : ''}</div>
+        </div>
+      `).join('');
+      return chips + cards;
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    async function runRagSearch() {
+      const q = document.getElementById('ragInput').value.trim();
+      const mode = document.getElementById('ragMode').value;
+      if (!q) return;
+      const out = document.getElementById('ragOutput');
+      out.innerHTML = '<p style="color:var(--muted);">正在检索 97 篇核心文献…</p>';
+      const res = await fetch('/api/rag/search', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({query: q, top_k: 5, mode})
+      });
+      const data = await res.json();
+      out.innerHTML = renderHits(data.hits, data.expanded_query, data.mode);
+    }
+
+    async function runRagAsk() {
+      const q = document.getElementById('ragInput').value.trim();
+      const mode = document.getElementById('ragMode').value;
+      if (!q) return;
+      const btn = document.getElementById('btnAskRag');
+      btn.disabled = true;
+      const out = document.getElementById('ragOutput');
+      out.innerHTML = '<p style="color:var(--muted);">正在执行双语混合检索并调用大模型生成带引用回答…</p>';
+      try {
+        const res = await fetch('/api/rag/ask', {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({question: q, top_k: 5, mode})
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || '请求失败');
+        const v = data.verification;
+        const badge = v.passed
+          ? (v.is_refusal ? '<span class="chip warn">防幻觉拒答通过（无证据不胡编）</span>' : `<span class="chip ok">引用校验通过 · 合法引用 [${v.valid_ids.map(x=>'#'+x).join(', ')}] · 零编造 ID</span>`)
+          : `<span class="chip err">引用校验拦截 · 非法引用 [${v.invalid_ids.join(', ')}]</span>`;
+        out.innerHTML = `<div style="margin-top:12px;">${badge}</div>
+          <div class="answer-box">${escapeHtml(data.answer)}</div>`
+          + renderHits(data.hits, data.expanded_query, data.mode);
+      } catch (err) {
+        out.innerHTML = `<p style="color:var(--err);">出错：${escapeHtml(err.message)}</p>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function runSearchAgent(useCached) {
+      const topic = document.getElementById('topicInput').value.trim();
+      const btn = document.getElementById('btnRunSearch');
+      btn.disabled = true;
+      const out = document.getElementById('searchOutput');
+      out.innerHTML = '<p style="color:var(--muted);">正在执行概念拆解与开放接口试检…</p>';
+      try {
+        const res = await fetch('/api/search-agent/run', {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({topic, max_rounds: 2, max_per_source: 8, use_cached_demo: useCached})
+        });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.detail || '运行失败');
+        const groups = (d.concept_groups || []).map(g =>
+          `<div style="margin:4px 0;"><span class="chip tag">${escapeHtml(g.name)}</span> 中文：${escapeHtml(g.zh_terms.join(' / '))} ｜ 英文：${escapeHtml(g.en_terms.join(' / '))}</div>`
+        ).join('');
+        const rounds = (d.rounds || []).map(r => `
+          <div class="hit-card">
+            <b>${r.round}</b> · 命中 ${r.total_hits} 篇（${escapeHtml(JSON.stringify(r.source_hits))}）· 诊断：<span class="chip ok">${r.diagnosis}</span>
+            <div style="font-size:12.5px; margin:6px 0;"><code>${escapeHtml(r.api_query)}</code></div>
+            <div style="font-size:13px;">${escapeHtml(r.refine_reason || '')}</div>
+          </div>
+        `).join('');
+        out.innerHTML = `<div class="chip ok">停止原因：${escapeHtml(d.stop_reason)}</div>
+          <h4 style="margin:12px 0 6px;">1. 核心概念组拆解</h4>${groups}
+          <h4 style="margin:14px 0 6px;">2. 多库参考检索式</h4>
+          <pre>WoS: ${escapeHtml(d.current_wos_query)}\n\nCNKI: ${escapeHtml(d.current_cnki_query)}</pre>
+          <h4 style="margin:14px 0 6px;">3. 试检与迭代轨迹</h4>${rounds}`;
+      } catch (err) {
+        out.innerHTML = `<p style="color:var(--err);">出错：${escapeHtml(err.message)}</p>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function voteHitl(pid, dec, btnEl) {
+      const res = await fetch('/api/hitl/decision', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({paper_id: pid, decision: dec})
+      });
+      const d = await res.json();
+      const parent = btnEl.parentElement;
+      parent.querySelectorAll('button').forEach(b => b.classList.remove('chosen'));
+      btnEl.classList.add('chosen');
+      const feedback = document.getElementById('fb-' + pid);
+      feedback.innerHTML = d.matches_gold
+        ? `<span class="chip ok">与比赛最终人工答案一致（${d.gold_final} 类）</span>`
+        : `<span class="chip warn">已记录你的裁定 ${dec}（比赛最终核定为 ${d.gold_final} 类）</span>`;
+    }
+
+    async function init() {
+      const hRes = await fetch('/api/health');
+      const h = await hRes.json();
+      document.getElementById('healthBadge').textContent = `在线 · ${h.core_papers} 篇核心文献 / ${h.rag_chunks} 切片`;
+
+      const oRes = await fetch('/api/overview');
+      const ov = await oRes.json();
+      const s = ov.pipeline_stats;
+      const kpis = [
+        ['跨库清洗去重', `${s.raw_records} → ${s.dedup_unique}`, `Group F1 ${s.dedup_f1} · 救回 ${s.shifted_abstracts_rescued} 篇错位摘要`],
+        ['两轮 + HITL 筛选 Recall', s.screening_hitl_recall, `A 类 F1 ${s.screening_hitl_f1} · 省去 ${s.human_effort_saved} 人工量`],
+        ['核心文献 RAG 库', `${s.core_a_papers} 篇`, `切分为 ${s.rag_chunks} 个带标题锚点片段`],
+        ['伪 DOI 拦截', `${s.fake_dois_filtered} 条`, '拦截 117 篇硕博伪 DOI 及错位字段']
+      ];
+      document.getElementById('kpiGrid').innerHTML = kpis.map(([l, v, sub]) => `
+        <div class="card" style="margin:0;">
+          <div class="kpi-label">${l}</div>
+          <div class="kpi-val">${v}</div>
+          <div class="kpi-sub">${sub}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('hitlList').innerHTML = (ov.boundary_samples || []).map(item => `
+        <div class="hitl-item">
+          <div><b>[#${item.paper_id}] ${escapeHtml(item.title)}</b> <span class="chip tag">${item.year} · ${escapeHtml(item.sources)}</span></div>
+          <div style="font-size:13px; color:var(--muted); margin:6px 0;">${escapeHtml(item.abstract || '（摘要缺失）')}</div>
+          <div class="hitl-actions">
+            <button onclick="voteHitl('${item.paper_id}', 'A', this)">判为 A（核心纳入）</button>
+            <button onclick="voteHitl('${item.paper_id}', 'C', this)">判为 C（外围排除）</button>
+            <button onclick="voteHitl('${item.paper_id}', 'D', this)">判为 D（无关噪声）</button>
+            <span id="fb-${item.paper_id}"></span>
+          </div>
+        </div>
+      `).join('');
+    }
+    init();
+  </script>
+</body>
+</html>

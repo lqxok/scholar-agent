@@ -1,0 +1,98 @@
+﻿_g,title,year,doi,sources,dec1,dec2,inA
+1,Benchmarking Time Series Foundation Models for Short-Term Household Electricity Load Forecasting,2025,10.1109/access.2025.3648056,IEEE+WoS+arXiv,A,A,True
+2,Parameter-Efficient Fine-Tuning of Time-Series Foundation Models for Electric Vehicle Charging Load Forecasting,2026,10.1109/access.2026.3697488,IEEE+WoS,A,A,True
+3,Parameter-Efficient Adaptation of GPT-Style Foundation Models for Power Grid Load Forecasting,2026,10.1049/ell2.70612,WoS,A,A,True
+5,A distribution network load forecasting method based on large language model with multi-kernel TCN enhancement and multi-task fine-tuning,2026,10.1016/j.segan.2026.102454,GS+WoS,A,A,True
+6,Building-MoE: A closed-loop routing sparse mixture-of-experts time-series foundation model for building short-term load forecasting,2026,10.1007/s12273-026-1403-6,WoS,A,A,True
+8,Time Series Foundation Model for Improved Transformer Load Forecasting and Overload Detection,2025,10.3390/en18030660,WoS,A,A,True
+11,TimeGPT in load forecasting: A large time series model perspective,2025,10.1016/j.apenergy.2024.124973,WoS+arXiv,A,A,True
+14,Zero and few shot load forecasting with large language models,2026,10.1016/j.ijepes.2026.111792,WoS+arXiv,A,A,True
+15,A fast and accurate multi-user load forecasting method based on coupled traditional neural networks and a time-series large model,2026,10.1016/j.jclepro.2026.147799,GS+WoS,A,A,True
+16,Short-term electricity load forecasting based on large language models and weighted external factor optimization,2025,10.1016/j.seta.2025.104449,WoS,A,A,True
+17,A Review on Deep Learning-Based Electrical Load Forecasting: From Perspectives of Learning Paradigms and Foundation Models,2026,10.35833/mpce.2025.000740,IEEE+WoS,C,,False
+18,GPTNLF: A large language model enhanced method for short-term multi-task net load forecasting,2026,10.1016/j.eswa.2026.132745,GS+WoS,A,A,True
+19,WATT'S NEXT? BENCHMARKING TIME SERIES MODELS ON ROMANIA'S NATIONAL ELECTRICITY CONSUMPTION,2025,,WoS,A?,A,True
+20,Dual-stream representation learning with large language models for electricity demand forecasting,2026,10.1016/j.engappai.2026.116174,WoS,A,A,True
+21,Enhancing Information Sensing of Load Forecasting in Cyber-Physical-Social Systems: An Approach with Large Language Model,2026,10.17775/cseejpes.2025.02460,IEEE+WoS,A,A,True
+24,Ele-LLM: A Systematic Evaluation and Adaptation of Large Language Models for Very Short-Term Power Load Forecasting,2026,10.3390/en19030631,WoS,A,A,True
+25,Improving Load Forecasting With Feature Selection via XAI and Expert-Guided Prompting,2025,10.1109/access.2025.3637813,IEEE+WoS,A,A,True
+26,Socially Aware Load Forecasting Utilizing Large Language Models,2026,10.1109/tii.2025.3609141,IEEE+WoS,A,A,True
+27,DMC-LLMF: Dynamic Multi-Scale Coordination and Large Language Model Cascade Framework for Power Load Forecasting,2026,10.1109/access.2026.3655437,GS+IEEE+WoS,A,A,True
+28,Empower Pre-Trained Large Language Models for Building-Level Load Forecasting,2025,10.1109/tpwrs.2025.3548891,IEEE+WoS,A,A,True
+29,A Method for Load Forecasting of Distribution Transformers Based on Parameter-Efficient Fine-Tuning of Large Language Models in Power System,2025,10.3390/pr13092986,WoS,A,A,True
+30,EnergyGPT: Fine-tuning large language model for multi-energy load forecasting,2025,10.1016/j.renene.2025.123313,WoS,A,A,True
+32,Mid-Term Load Forecasting With Minimal Data: An In-Context-Learning-Aware Approach Using Large Language Models,2026,10.1109/tpwrs.2026.3654059,IEEE+WoS,A,A,True
+34,Llama3-QLoRA-GeoWeather: A Spatiotemporal Feature Fusion and Two-Stage Fine-Tuning Framework for Power Load Forecasting,2026,10.3390/pr14030432,WoS,A,A,True
+35,MMGPT4LF: Leveraging an optimized pre-trained GPT-2 model with multi-modal cross-attention for load forecasting,2025,10.1016/j.apenergy.2025.125965,WoS,A,A,True
+37,Zero-shot load forecasting for integrated energy systems: A large language model-based framework with multi-task learning,2025,10.1016/j.neucom.2025.131288,WoS+arXiv,A,A,True
+38,Making large time series models work for urban load forecasting: A dual-stream large-lightweight hybrid framework with trend-fluctuation decomposition,2027,10.1016/j.epsr.2026.114258,WoS,A,A,True
+40,RSynLLM: A risk-aware routing mixture-of-experts large language model for multi-energy load forecasting in large-scale distribution networks,2026,10.1016/j.apenergy.2025.127227,GS+WoS,A,A,True
+45,"An Enhanced, Lightweight Large Language Model-Driven Time Series Forecasting Approach for Air Conditioning System Cooling Load Forecasting",2025,10.3390/math13233887,WoS,A,A,True
+48,Agri-LLM forecaster: A physics-semantics-guided large language model for zero-shot load forecasting in low-carbon integrated agricultural energy systems,2027,10.1016/j.apenergy.2026.128883,WoS,A,A,True
+50,Data-driven building load prediction and large language models: Comprehensive overview,2025,10.1016/j.enbuild.2024.115001,WoS,A,A,True
+51,Single-Attention Large Language Model for Efficient Multi-Regional Electricity Demand and Generation Forecasting,2026,10.3390/en19061522,WoS,B,,False
+52,A Numerical-Textual Dual-Channel Forecasting Framework for Short-Term Load Forecasting,2026,10.3390/en19163930,WoS,A,A,True
+53,A novel attention-enhanced LLM approach for accurate power demand and generation forecasting,2025,10.1016/j.renene.2025.123465,WoS,B,,False
+55,Frequency-Based Spatial-Temporal Mixture Learning for Load Forecasting,2025,10.3390/su18010171,WoS,A,A,True
+60,Short-Term Residential Load Forecasting Using Textual Embeddings-Based Multi-encoder Transformer,2026,10.1007/s13369-025-10710-z,WoS,A,A,True
+62,AutoLFM: A multi-agent LLM framework for automated building load forecasting,2026,10.1007/s12273-025-1385-7,GS+WoS,A,A,True
+77,"LLM-driven hybrid architecture for multi-variate and multi-horizon forecasting of consumption patterns using graphs, recurrent units, and transformers",2026,10.1007/s10791-026-09935-9,WoS,B,,False
+86,Research on Load Forecasting of Complex Power Systems Based on LLM of Dynamic Knowledge Distillation,2026,10.1049/pel2.70207,WoS,A,A,True
+87,Counterfactual load forecasting with LLM-structured events and representation learning,2026,10.1016/j.apenergy.2026.128554,WoS,A,A,True
+91,TSB-Forecast: A Short-Term Load Forecasting Model in Smart Cities for Integrating Time Series Embeddings and Large Language Models,2025,10.1109/access.2025.3597421,WoS,A,A,True
+127,基于门控残差嵌入与动态先验引导的大语言模型时序迁移预测方法,2026,,CNKI,B,,False
+129,基于时间序列大模型微调的分行业电力负荷预测,2026,10.16543/j.2095-641x.electric.power.ict.2026.10.07,CNKI+万方+维普,A,A,True
+130,人工智能组合预测模型在电力系统负荷预测中的应用研究,2026,10.26929/j.cnki.issn.2097-1672.2026.19.004,CNKI,A?,A,True
+132,基于时序基础模型知识迁移与多元特征融合的负荷预测方法,2026,,CNKI+维普,A,A,True
+135,基于大语言模型的综合能源系统负荷预测方法,2026,10.13976/j.cnki.xk.2025.4213,CNKI,A,A,True
+137,大语言模型赋能的气象Agent构建及其在短期负荷预测中的应用,2026,,CNKI+万方+维普,A,A,True
+138,基于预训练大语言模型的多源多尺度负荷预测方法,2026,,CNKI,A,A,True
+140,基于轻量化大语言模型驱动的负荷预测方法研究,2026,10.19389/j.cnki.1003-0506.2026.08.031,CNKI+维普,A,A,True
+142,基于“四个效应”机理分析与时序大模型的盛夏最大负荷预测,2026,,CNKI+万方+维普,A,A,True
+148,基于大语言模型的电力负荷预测偏差归因与智能报告生成方法,2026,10.19652/j.cnki.femt.2606057,CNKI+万方+维普,A,A,True
+149,基于领域知识增强的电力气象大语言模型微调技术及其在负荷预测中的应用,2026,,CNKI+维普,A,A,True
+160,基于大语言模型的电网负荷能源预测及外部因素动态优化,2026,10.19389/j.cnki.1003-0506.2026.04.029,CNKI+万方+维普,A?,A,True
+165,基于可解释多模态增强的电力负荷预测方法,2026,,CNKI+万方+维普,A,A,True
+180,基于大语言模型的电动汽车充换电负荷预测,2026,10.13335/j.1000-3673.pst.2025.1150,CNKI+万方+维普,A,A,True
+183,家庭社会属性驱动的电力负荷曲线分析,2025,,CNKI+维普,A?,A,True
+185,基于时间序列大模型的综合能源系统多元负荷预测,2026,10.13335/j.1000-3673.pst.2025.0806,CNKI+万方+维普,A,A,True
+188,智能电网环境下大语言模型在负荷预测与优化调度中的应用研究,2025,10.19768/j.cnki.dgjs.2025.25.097,CNKI+万方+维普,A,B,False
+197,面向电力场景的多源数据智能预测方法研究,2025,,CNKI+万方,A?,A,True
+303,Time Series Foundation Model for Electricity Load Forecasting,2026,10.1109/ceepe69795.2026.11552163,IEEE,A,A,True
+304,Short-Term Load Forecasting in New Power Systems via Fine-Tuned Large Language Models,2026,10.1109/icpset70907.2026.11688547,IEEE,A,A,True
+305,Research on Short Term Power Load Forecasting Method Based on Large Language Model,2026,10.1109/ecie69549.2026.11565733,IEEE,A,A,True
+306,GPT-2-Augmented Sequence Modeling for Short-Term Load Forecasting,2025,10.1109/ciycee67631.2025.11308865,IEEE,A,A,True
+307,Short-Term Load Forecasting Using Large Language Models That Integrate Event Text and Temporal Features,2026,10.1109/epsic70071.2026.11590441,GS+IEEE,A,A,True
+308,PMU-driven Feeder-level Load Forecasting Using Large Language Model,2026,10.1109/pesgm58988.2026.11693349,IEEE,A,A,True
+310,Assessing Covariate-Informed Grid Load Forecasting with a Time-Series Foundation Model,2026,10.1109/ijcnn69854.2026.11728686,IEEE+arXiv,A,A,True
+311,Calendar-Informed Campus Load Forecasting Design Framework Using LLM-Derived Event Features,2025,10.1109/hnicem69498.2025.11569288,IEEE,A,A,True
+314,Comparative Analysis of Fine-Tuning Time Series Foundation Models in Short-Term Load Prediction,2025,10.1109/ropec68163.2025.11354054,GS+IEEE,A,A,True
+317,"A Comparative Study of Machine Learning, Deep Learning, and Foundation Models for Short-Term Electricity Load Forecasting",2026,10.1109/rusautocon69876.2026.11707369,IEEE,A,A,True
+320,LLM-Driven Multi-Source Event Perception and Dynamic Expert Fusion for Short-Term Multi-Building Load Forecasting,2026,10.1109/icsgge69348.2026.11508993,IEEE,A,A,True
+322,Leveraging Pretrained Large Language Models for Power System Source-Load Forecasting,2025,10.1109/icpet66029.2025.11160348,IEEE,A,A,True
+323,Renewable Energy and Load Demand Forecasting Using Multivariate Time Series Foundation Model,2025,10.1109/stpec66316.2025.11490827,IEEE,A,B,False
+324,SFER-Cast: A seasonally grounded and exogenously calibrated framework for medium- and long-term electricity load forecasting,2026,10.17775/cseejpes.2026.03520,IEEE,A?,A,True
+326,Load Forecasting using Social Media Data and Distilled Large Language Model Text Embeddings,2025,10.1109/pesgm52009.2025.11225811,IEEE,A,A,True
+330,STDeepSeek: Continual Learning Enhanced Spatiotemporal Large Language Model for Load Forecasting of Electric Vehicle Charging Stations,2026,10.1109/tsg.2026.3725028,IEEE,A,A,True
+336,Peak Load Forecasting Under Weather-Driven Distribution Shifts with Latent Prompting,2026,10.1109/appeec67771.2026.11750211,IEEE,A,A,True
+339,Comparative Analysis of Zero-Shot Capability of Time-Series Foundation Models in Short-Term Load Prediction,2025,10.1109/powertech59965.2025.11180251,IEEE+arXiv,A,A,True
+348,Charging Demand Forecasting for Electric Vehicles Based on Temporal Foundation Models and a Cold-Start Spatial-Temporal Elastic KAN,2026,10.1109/ascc70886.2026.11702021,GS+IEEE,A,A,True
+421,Parameter-Efficient Adaptation of Time Series Foundation Models for Electrical Load Forecasting,2026,,arXiv,A,A,True
+422,"Forecasting Daily Household Electricity Demand in a Hot-Arid City: A Comparative Benchmark of Local, Global, Deep and Foundation Models on ESHED-38",2026,,arXiv,B,,False
+423,Benchmarking Time Series Foundation Models for Load Forecasting Under Covariate Uncertainty,2026,,arXiv,A,A,True
+424,Medium-Term Multi-Resolution Electric Load Forecasting using Economic Data and Foundation Model,2026,,arXiv,A,B,False
+431,Systematic Evaluation of TabPFN-TS and Chronos-2 for Zero-Shot Heat Load Forecasting in District Heating Networks,2026,10.1016/j.egyai.2026.100942,arXiv,A,A,True
+434,Short-term load forecasting under EU-AI Act Requirements in Safety-Critical Environments: Results from a 41-day live challenge on the aggregated German transmission-grid load,2026,,arXiv,A?,A,True
+435,A Benchmark for Electrical Load Forecasting Across Grid Levels: Time-Series Transformers Outperform Established Methods,2026,,arXiv,A?,A,True
+436,Probabilistic Low-Voltage Peak Load Forecasting with Time Series Foundation Models Evaluated on Application-Oriented Metrics,2026,,arXiv,A,A,True
+441,Explainable Load Forecasting with Covariate-Informed Time Series Foundation Models,2026,10.1145/3744255.3811724,arXiv,A,A,True
+442,Empirical Assessment of Time-Series Foundation Models For Power System Forecasting Applications,2026,,arXiv,A?,A,True
+447,Time Series Foundation Models for Energy Load Forecasting on Consumer Hardware: A Multi-Dimensional Zero-Shot Benchmark,2026,,arXiv,A,A,True
+448,Assessing Electricity Demand Forecasting with Exogenous Data in Time Series Foundation Models,2026,,arXiv,A,A,True
+449,HyperLoad: A Cross-Modality Enhanced Large Language Model-Based Framework for Green Data Center Cooling Load Prediction,2025,,arXiv,A,A,True
+454,Large Language Model-Empowered Interactive Load Forecasting,2025,,arXiv,A,A,True
+456,A General Framework for Load Forecasting based on Pre-trained Large Language Model,2024,,arXiv,A,A,True
+465,基于LLM模型与领域知识驱动的新能源负荷与电价预测模型研究与应用,2025,,万方+维普,B,,False
+477,面向电力任务的预训练LLM适配方法:多源异构数据表征学习与有监督微调,2026,10.13334/j.0258-8013.pcsee.252646,万方+维普,A?,A,True
+746,SIG-LLM: A semantics-informed gating LLM for Spatio-temporal multi-energy demand forecasting,2026,10.1016/j.apenergy.2026.128781,GS,,,True
+747,BiCAL-LLM: A Bidirectional Cross-Modal LLM for Regional Building-Cluster Electric Load Forecasting,2026,10.2139/ssrn.7506437,GS,,,True

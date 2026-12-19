@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+data/processed/*.db
+data/processed/*.db-shm
+data/processed/*.db-wal
+data/processed/eval_cache_*.jsonl

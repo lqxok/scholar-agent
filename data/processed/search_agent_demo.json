@@ -1,0 +1,199 @@
+{
+  "topic": "大模型赋能电力负荷预测",
+  "max_rounds": 3,
+  "max_per_source": 8,
+  "target_min_hits": 15,
+  "target_max_hits": 200,
+  "round_num": 1,
+  "concept_groups": [
+    {
+      "name": "A-大模型",
+      "zh_terms": [
+        "大模型",
+        "大语言模型",
+        "基础模型",
+        "预训练模型",
+        "生成式模型",
+        "Transformer",
+        "GPT",
+        "LLM"
+      ],
+      "en_terms": [
+        "large language model",
+        "LLM",
+        "foundation model",
+        "pre-trained model",
+        "generative model",
+        "transformer",
+        "GPT"
+      ]
+    },
+    {
+      "name": "B-电力负荷",
+      "zh_terms": [
+        "电力负荷",
+        "用电负荷",
+        "负荷预测",
+        "电力需求",
+        "电网负荷",
+        "短期负荷",
+        "中期负荷"
+      ],
+      "en_terms": [
+        "electric load",
+        "power load",
+        "electricity demand",
+        "load forecasting",
+        "power demand",
+        "grid load",
+        "short-term load"
+      ]
+    },
+    {
+      "name": "C-预测",
+      "zh_terms": [
+        "预测",
+        " forecasting",
+        "预估",
+        "预报",
+        "时间序列预测"
+      ],
+      "en_terms": [
+        "forecasting",
+        "prediction",
+        "time series forecasting",
+        "load prediction",
+        "demand forecasting"
+      ]
+    }
+  ],
+  "current_api_query": "( \"large language model\" OR LLM OR \"foundation model\" OR \"pre-trained model\" OR transformer ) AND ( \"electric load\" OR \"power load\" OR \"electricity demand\" OR \"load forecasting\" OR \"power demand\" ) AND ( forecasting OR prediction OR \"time series\" )",
+  "current_wos_query": "TS=( ( \"large language model\" OR LLM OR \"foundation model\" OR \"pre-trained model\" OR transformer ) AND ( \"electric load\" OR \"power load\" OR \"electricity demand\" OR \"load forecasting\" OR \"power demand\" ) AND ( forecasting OR prediction OR \"time series\" ) )",
+  "current_cnki_query": "(大模型 + 大语言模型 + 基础模型 + 预训练模型 + Transformer) AND (电力负荷 + 用电负荷 + 负荷预测 + 电力需求 + 电网负荷) AND (预测 + 预估 + 预报)",
+  "rounds": [
+    {
+      "round": "S1",
+      "api_query": "( \"large language model\" OR LLM OR \"foundation model\" OR \"pre-trained model\" OR transformer ) AND ( \"electric load\" OR \"power load\" OR \"electricity demand\" OR \"load forecasting\" OR \"power demand\" ) AND ( forecasting OR prediction OR \"time series\" )",
+      "wos_query": "TS=( ( \"large language model\" OR LLM OR \"foundation model\" OR \"pre-trained model\" OR transformer ) AND ( \"electric load\" OR \"power load\" OR \"electricity demand\" OR \"load forecasting\" OR \"power demand\" ) AND ( forecasting OR prediction OR \"time series\" ) )",
+      "total_hits": 126,
+      "source_hits": {
+        "arXiv": 126
+      },
+      "fetched_count": 8,
+      "sample_titles": [
+        "A comparative assessment of deep learning models for day-ahead load forecasting: Investigating key accuracy drivers",
+        "Quantile Regression for Qualifying Match of GEFCom2017 Probabilistic Load Forecasting",
+        "Medium-Term Multi-Resolution Electric Load Forecasting using Economic Data and Foundation Model",
+        "Benchmarking Time Series Foundation Models for Short-Term Household Electricity Load Forecasting",
+        "Parameter-Efficient Adaptation of Time Series Foundation Models for Electrical Load Forecasting",
+        "A Deep Learning Framework for Short-term Power Load Forecasting",
+        "A Benchmark for Electrical Load Forecasting Across Grid Levels: Time-Series Transformers Outperform Established Methods",
+        "TimeGPT in Load Forecasting: A Large Time Series Model Perspective"
+      ],
+      "diff_vs_prev": {
+        "added_count": 8,
+        "removed_count": 0,
+        "added_examples": [],
+        "removed_examples": []
+      },
+      "errors": [
+        "OpenAlex: Client error '429 Too Many Requests' for url 'https://api.openalex.org/works?search=large+language+model+LLM+foundation+model+pre-trained+model+transformer+electric+load+power+load+electricity+demand+load+forecasting+power+demand+forecasting+prediction+time+series&per-page=8&mailto=scholar-agent%40example.com'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+      ],
+      "diagnosis": "balanced",
+      "noise_examples": [],
+      "refine_reason": "命中 126 篇，处于 15~200 的目标区间内；前 10 条样本均聚焦于电力负荷预测与基础模型/Transformer/时间序列大模型，未见明显跨学科歧义噪声（如机械载荷、服务器负载等）。检索式覆盖了 LLM、foundation model、transformer 与负荷预测核心短语，规模与相关性均合理，无需继续调整。"
+    }
+  ],
+  "collected_papers": [
+    {
+      "row_index": 0,
+      "source": "arXiv",
+      "title": "A comparative assessment of deep learning models for day-ahead load forecasting: Investigating key accuracy drivers",
+      "authors": "Sotiris Pelekis; Ioannis-Konstantinos Seisopoulos; Evangelos Spiliotis; Theodosios Pountridis; Evangelos Karakolis; Spiros Mouzakitis; Dimitris Askounis",
+      "year": "2023",
+      "doi": "10.48550/arXiv.2302.12168",
+      "venue": "arXiv",
+      "abstract": "Short-term load forecasting (STLF) is vital for the effective and economic operation of power grids and energy markets. However, the non-linearity and non-stationarity of electricity demand as well as its dependency on various external factors renders STLF a challenging task. To that end, several deep learning models have been proposed in the literature for STLF, reporting promising results. In order to evaluate the accuracy of said models in day-ahead forecasting settings, in this paper we focus on the national net aggregated STLF of Portugal and conduct a comparative study considering a set of indicative, well-established deep autoregressive models, namely multi-layer perceptrons (MLP), long short-term memory networks (LSTM), neural basis expansion coefficient analysis (N-BEATS), temporal convolutional networks (TCN), and temporal fusion transformers (TFT). Moreover, we identify factors that significantly affect the demand and investigate their impact on the accuracy of each model. Our results suggest that N-BEATS consistently outperforms the rest of the examined models. MLP follows, providing further evidence towards the use of feed-forward networks over relatively more sophisticated architectures. Finally, certain calendar and weather features like the hour of the day and the temperature are identified as key accuracy drivers, providing insights regarding the forecasting approach that should be used per case.",
+      "url": "http://arxiv.org/abs/2302.12168v2"
+    },
+    {
+      "row_index": 1,
+      "source": "arXiv",
+      "title": "Quantile Regression for Qualifying Match of GEFCom2017 Probabilistic Load Forecasting",
+      "authors": "Florian Ziel",
+      "year": "2018",
+      "doi": "10.48550/arXiv.1809.03561",
+      "venue": "arXiv",
+      "abstract": "We present a simple quantile regression-based forecasting method that was applied in a probabilistic load forecasting framework of the Global Energy Forecasting Competition 2017 (GEFCom2017). The hourly load data is log transformed and split into a long-term trend component and a remainder term. The key forecasting element is the quantile regression approach for the remainder term that takes into account weekly and annual seasonalities such as their interactions. Temperature information is only used to stabilize the forecast of the long-term trend component. Public holidays information is ignored. Still, the forecasting method placed second in the open data track and fourth in the definite data track with our forecasting method, which is remarkable given simplicity of the model. The method also outperforms the Vanilla benchmark consistently.",
+      "url": "http://arxiv.org/abs/1809.03561v1"
+    },
+    {
+      "row_index": 2,
+      "source": "arXiv",
+      "title": "Medium-Term Multi-Resolution Electric Load Forecasting using Economic Data and Foundation Model",
+      "authors": "Lindas Eloi; Goude Yannig; Ciais Philippe",
+      "year": "2026",
+      "doi": "10.48550/arXiv.2609.31806",
+      "venue": "arXiv",
+      "abstract": "Accurate medium-term, from a few months to a few years, electricity load forecasts are crucial for informed decision-making in power plant maintenance scheduling, load dispatch and price settlement. Being comprised between Long-Term Load Forecasting (LTLF) which uses mostly economic projections and appliances development scenarios, and Short-Term Load Forecasting (STLF) driven by weather, calendar and autoregressive patterns, Medium-Term Load Forecasting (MTLF) requires both extrapolation capabilities and variability modeling. Yet, it remains unclear if MTLF can benefit from economic indicators, and especially at which forecast horizon and resolution. To address these challenges we investigated the impact of socioeconomic data on predictions issued 1 month and up to 48 months in advance for France at monthly and daily resolution using a tabular Foundation Model (FM). A dataset covering 20 years of observations of electricity load, weather variables and economic features such as consumer price and production indices, electric vehicle counts or employment is created for the study. To avoid noisy data, we used a new feature selection pipeline, creating ensemble of expert models with diverse feature subsets, to demonstrate that selected economic covariates improve forecast skill by 20% over 2015-2025. This enhancement is steady across lead times and resolutions limiting the Mean Absolute Percentage Error to 4% for monthly granularity and 5% for daily granularity. Explainability of the models is investigated through feature and context importance. Results showed that the FM is limited in the context it leverages pointing towards potential computational savings with a reduced context, while feature importance of economic predictors grows with the forecast horizon. This suggests that including economic data in MTLF could bridge the gap with LTLF leading to seamless forecasts.",
+      "url": "http://arxiv.org/abs/2609.31806v1"
+    },
+    {
+      "row_index": 3,
+      "source": "arXiv",
+      "title": "Benchmarking Time Series Foundation Models for Short-Term Household Electricity Load Forecasting",
+      "authors": "Marcel Meyer; David Zapata; Sascha Kaltenpoth; Oliver Müller",
+      "year": "2024",
+      "doi": "10.48550/arXiv.2410.09487",
+      "venue": "arXiv",
+      "abstract": "Accurate household electricity short-term load forecasting (STLF) is key to future and sustainable energy systems. While various studies have analyzed statistical, machine learning, or deep learning approaches for household electricity STLF, recently proposed time series foundation models such as Chronos, TimesFM or Time-MoE promise a new approach for household electricity STLF. These models are trained on a vast amount of time series data and are able to forecast time series without explicit task-specific training (zero-shot learning). In this study, we benchmark the forecasting capabilities of time series foundation models compared to Trained-from-Scratch (TFS) Transformer-based approaches. Our results suggest that foundation models perform comparably to TFS Transformer models, while certain time series foundation models outperform all TFS models when the input size increases. At the same time, they require less effort, as they need no domain-specific training and only limited contextual data for inference.",
+      "url": "http://arxiv.org/abs/2410.09487v3"
+    },
+    {
+      "row_index": 4,
+      "source": "arXiv",
+      "title": "Parameter-Efficient Adaptation of Time Series Foundation Models for Electrical Load Forecasting",
+      "authors": "Aliullah; Julian Oelhaf; Edouard Fouché; Jessica Deuschel; Christian Bergler; Andreas Maier; Siming Bayer",
+      "year": "2026",
+      "doi": "10.48550/arXiv.2610.28200",
+      "venue": "arXiv",
+      "abstract": "Accurate electrical load forecasting supports power-system operation across countries, regions, cities, and buildings, but repeated development of target-specific models is costly. Time series foundation models (TSFMs) provide reusable pretrained backbones, although multi-domain pretraining may not fully capture load-specific characteristics. This paper compares pretrained inference, full fine-tuning, and low-rank adaptation (LoRA) in terms of forecasting accuracy and adaptation efficiency across four electrical load aggregation levels. MOIRAI 1.0 Large serves as the primary backbone, while Chronos-2 assesses whether the findings transfer across model families. The evaluation covers both in-distribution (ID) and out-of-distribution (OOD) settings and examines whether compact adaptation provides consistent gains over strong pretrained checkpoints. Pretrained foundation models outperform the implemented seasonal naive and XGBoost baselines across the evaluated aggregation levels. On MOIRAI Large, rank-16 LoRA reduces normalized mean absolute error (NMAE) by 7.5% on average while updating 3.146 million parameters, about 1% of the model, and retains most of the improvement from full fine-tuning. Chronos-2 achieves lower pretrained NMAE than MOIRAI, while its relative adaptation gains remain smaller overall. OOD results show that adaptation benefits vary by target, with the clearest gains for the local-area series and several buildings. Overall, LoRA provides a favorable accuracy-efficiency trade-off when adaptation yields a meaningful gain over a strong pretrained checkpoint.",
+      "url": "http://arxiv.org/abs/2610.28200v2"
+    },
+    {
+      "row_index": 5,
+      "source": "arXiv",
+      "title": "A Deep Learning Framework for Short-term Power Load Forecasting",
+      "authors": "Tinghui Ouyang; Yusen He; Huajin Li; Zhiyu Sun; Stephen Baek",
+      "year": "2017",
+      "doi": "10.48550/arXiv.1711.11519",
+      "venue": "arXiv",
+      "abstract": "The scheduling and operation of power system becomes prominently complex and uncertain, especially with the penetration of distributed power. Load forecasting matters to the effective operation of power system. This paper proposes a novel deep learning framework to forecast the short-term grid load. First, the load data is processed by Box-Cox transformation, and two parameters (electricity price and temperature) are investigated. Then, to quantify the tail-dependence of power load on the two parameters, parametric Copula models are fitted and the threshold of peak load are computed. Next, a deep belief network is built to forecast the hourly load of the power grid. One year grid load data collected from an urbanized area in Texas, United States is utilized in the case studies. Short-term load forecasting are examined in four seasons independently. Day-ahead and week-ahead load forecasting experiments are conducted in each season using the proposed framework. The proposed framework is compared with classical neural networks, support vector regression machine, extreme learning machine, and classical deep belief networks. The load forecasting performances are assessed by mean absolute percentage error, root mean square error, and hit rate. Computational results confirm the effectiveness of the proposed data-driven deep learning framework. The prediction accuracies of both day-ahead forecasting and week-ahead forecasting demonstrate that the proposed framework outperforms the tested algorithms.",
+      "url": "http://arxiv.org/abs/1711.11519v2"
+    },
+    {
+      "row_index": 6,
+      "source": "arXiv",
+      "title": "A Benchmark for Electrical Load Forecasting Across Grid Levels: Time-Series Transformers Outperform Established Methods",
+      "authors": "Matthias Hertel; Sebastian Pütz; Jonathan Kolar; Benjamin Schäfer; Ralf Mikut; Veit Hagenmeyer",
+      "year": "2026",
+      "doi": "10.48550/arXiv.2607.15705",
+      "venue": "arXiv",
+      "abstract": "Accurate load forecasting at multiple grid levels is essential for future smart grids, ranging from aggregated control area forecasts for balancing supply and demand to forecasts of individual end-consumer loads for demand-side management and energy management systems. We present a comprehensive benchmark for load forecasting across grid levels, comprising three datasets that represent a transmission system operator control area, low-voltage grid feeders, and individual end consumers. We evaluate ten methods for short-term load forecasting and find that Transformer-based approaches consistently outperform established methods, reducing forecast error by 6.6-10.7 %. To analyze the impact of architectural design, we introduce YAformer, a flexible Transformer architecture that integrates modifications from prior work and is optimized via hyperparameter optimization. However, the standard Transformer achieves superior performance, suggesting that these architectural modifications are not required for accurate load forecasting. We further evaluate the Transformer-based time-series foundation model Chronos-2, which demonstrates competitive zero-shot performance on two datasets but fails to accurately capture special events in the TSO data. Detailed analyses reveal model-specific strengths and weaknesses, and ablation studies highlight the importance of long input contexts, covariates and continuous retraining - aspects that are often overlooked in the time-series forecasting literature.",
+      "url": "http://arxiv.org/abs/2607.15705v1"
+    },
+    {
+      "row_index": 7,
+      "source": "arXiv",
+      "title": "TimeGPT in Load Forecasting: A Large Time Series Model Perspective",
+      "authors": "Wenlong Liao; Fernando Porte-Agel; Jiannong Fang; Christian Rehtanz; Shouxiang Wang; Dechang Yang; Zhe Yang",
+      "year": "2024",
+      "doi": "10.48550/arXiv.2404.04885",
+      "venue": "arXiv",
+      "abstract": "Machine learning models have made significant progress in load forecasting, but their forecast accuracy is limited in cases where historical load data is scarce. Inspired by the outstanding performance of large language models (LLMs) in computer vision and natural language processing, this paper aims to discuss the potential of large time series models in load forecasting with scarce historical data. Specifically, the large time series model is constructed as a time series generative pre-trained transformer (TimeGPT), which is trained on massive and diverse time series datasets consisting of 100 billion data points (e.g., finance, transportation, banking, web traffic, weather, energy, healthcare, etc.). Then, the scarce historical load data is used to fine-tune the TimeGPT, which helps it to adapt to the data distribution and characteristics associated with load forecasting. Simulation results show that TimeGPT outperforms the benchmarks (e.g., popular machine learning models and statistical models) for load forecasting on several real datasets with scarce training samples, particularly for short look-ahead times. However, it cannot be guaranteed that TimeGPT is always superior to benchmarks for load forecasting with scarce data, since the performance of TimeGPT may be affected by the distribution differences between the load data and the training data. In practical applications, we can divide the historical data into a training set and a validation set, and then use the validation set loss to decide whether TimeGPT is the best choice for a specific dataset.",
+      "url": "http://arxiv.org/abs/2404.04885v2"
+    }
+  ],
+  "should_continue": false,
+  "stop_reason": "检索命中规模与主题相关性已平衡"
+}
