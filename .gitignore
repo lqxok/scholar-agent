@@ -7,3 +7,4 @@ data/processed/*.db
 data/processed/*.db-shm
 data/processed/*.db-wal
 data/processed/eval_cache_*.jsonl
+data/processed/embeddings_*.npz

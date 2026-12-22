@@ -1,15 +1,11 @@
-"""核心文献 RAG 检索与防幻觉问答离线评测脚本。
+"""核心文献多语言混合检索 RAG 与防幻觉问答离线评测脚本。
 
-评测两层指标（全部基于比赛核定的 97 篇核心 A 类文献 + 20 道真实学术问答集）：
-1. 检索层消融对比（18 道库内题，含 8 道「中文问英文论文」跨语种难题）：
-   - Baseline：纯 BM25 稀疏检索（无双语扩词、无向量融合）
-   - Vector Only：纯本地 TF-IDF 语义向量余弦检索
-   - Hybrid + RRF（完整方案）：中英双语查询改写 + BM25 + 向量双路召回 + RRF 重排
-   指标：Hit@1、Hit@3、Hit@5、MRR@5，并单独拆出「跨语种中文问英文论文」Hit@5！
-2. 端到端生成与防幻觉层（DeepSeek + 后置引用校验器，20 道全量含 2 道库外拒答题）：
-   - 引用合法率（回答中 `[#ID]` 无编造假文献的比例）
-   - 库内关键事实命中率（核对答案是否准确命中真实数据/方法名）
-   - 库外拒答准确率（面对火星核聚变/加密货币等无关题，是否正确拒答不胡编）
+评测两层指标（零人工写死词表，完全由真实多语言神经网络 Embedding + BM25 + RRF 驱动）：
+1. 检索层消融对比（18 道库内学术题，含 8 道「中文问英文论文」跨语种题）：
+   - Baseline：纯 BM25 稀疏关键词检索
+   - Dense Vector Only：纯多语言神经网络 Embedding（paraphrase-multilingual-MiniLM-L12-v2, 384 维 ONNX）
+   - Hybrid + RRF：BM25 + 多语言 Embedding + RRF 融合重排 + 父文档回溯
+2. 端到端生成与防幻觉层（DeepSeek + 后置引用校验器，20 题含 2 道库外拒答题）。
 """
 
 from __future__ import annotations
@@ -33,7 +29,6 @@ def evaluate_retrieval(
     dataset: list[dict],
     *,
     mode: str,
-    use_bilingual_expansion: bool,
     top_k: int = 5,
 ) -> dict:
     in_corpus = [item for item in dataset if not item.get("expected_refusal")]
@@ -44,12 +39,7 @@ def evaluate_retrieval(
 
     for item in in_corpus:
         gold_ids = set(item["gold_paper_ids"])
-        _, hits = rag.search(
-            item["question"],
-            top_k=top_k,
-            mode=mode,  # type: ignore[arg-type]
-            use_bilingual_expansion=use_bilingual_expansion,
-        )
+        hits = rag.search(item["question"], top_k=top_k, mode=mode)  # type: ignore[arg-type]
         retrieved_ids = [h.paper_id for h in hits]
         rank = next((i + 1 for i, pid in enumerate(retrieved_ids) if pid in gold_ids), None)
 
@@ -172,22 +162,21 @@ def main() -> None:
 
     gold_csv = PROJECT_ROOT / "data" / "raw" / "dedup_747.csv"
     dataset_path = PROJECT_ROOT / "eval" / "rag_eval_dataset.json"
-    report_path = PROJECT_ROOT / "data" / "processed" / "rag_eval_report.md"
+    cache_dir = PROJECT_ROOT / "data" / "processed"
+    report_path = cache_dir / "rag_eval_report.md"
 
     papers = load_core_papers(gold_csv, only_a=True)
     dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
-    rag = HybridLiteratureRAG(papers)
 
     t0 = time.perf_counter()
-    m_bm25 = evaluate_retrieval(rag, dataset, mode="bm25", use_bilingual_expansion=False)
-    m_vec = evaluate_retrieval(rag, dataset, mode="vector", use_bilingual_expansion=False)
-    m_hybrid = evaluate_retrieval(rag, dataset, mode="hybrid", use_bilingual_expansion=True)
+    rag = HybridLiteratureRAG(papers, cache_dir=cache_dir)
+    m_bm25 = evaluate_retrieval(rag, dataset, mode="bm25")
+    m_vec = evaluate_retrieval(rag, dataset, mode="vector")
+    m_hybrid = evaluate_retrieval(rag, dataset, mode="hybrid")
 
     gen_section = ""
-    model_name = "retrieval-only"
     if not args.retrieval_only:
         llm = OpenAICompatibleLLM()
-        model_name = llm.model
         gen = evaluate_generation(rag, dataset, llm, max_workers=args.workers)
         sample_qa = "\n\n".join(
             f"- **{r['id']}**（{r['category']}）问：{r['question']}\n"
@@ -196,7 +185,7 @@ def main() -> None:
             for r in gen["details"][:5] + gen["details"][-2:]
         )
         gen_section = f"""
-## 2. 端到端生成与防幻觉引用评测（模型：`{model_name}`，20 题）
+## 2. 端到端生成与防幻觉引用评测（模型：`{llm.model}`，20 题）
 
 | 评测指标 | 实测结果 | 明细 |
 | --- | ---: | --- |
@@ -219,9 +208,10 @@ def main() -> None:
         or "- 无"
     )
 
-    report = f"""# Step 3：核心文献混合检索 RAG 与防幻觉引用离线评测报告
+    report = f"""# Step 3：核心文献多语言混合检索 RAG 与防幻觉引用离线评测报告
 
 - 知识库规模：{len(papers)} 篇核心 A 类文献（切分为 {len(rag.chunks)} 个检索片段，中英双语）
+- 稠密向量模型：`{rag.embedder.model_name}`（{rag.embedding_dim} 维，FastEmbed ONNX 本地 CPU 推理，零人工领域词表）
 - 评测集：`eval/rag_eval_dataset.json`（20 题：8 题中文问英文论文 + 6 题中文问中文论文 + 4 题英文精确查询 + 2 题库外防幻觉拒答题）
 - 总耗时：{elapsed:.1f} 秒
 
@@ -230,8 +220,8 @@ def main() -> None:
 | 检索方案 | Hit@1 | Hit@3 | Hit@5 | MRR@5 | 跨语种（中文问英文）Hit@5 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Baseline：纯 BM25 稀疏检索 | {m_bm25['hit1']:.1%} | {m_bm25['hit3']:.1%} | {m_bm25['hit5']:.1%} | {m_bm25['mrr5']:.3f} | {m_bm25['zh_to_en_hit5']:.1%} ({m_bm25['zh_to_en_counts']}) |
-| 纯语义向量检索（TF-IDF + 3-gram） | {m_vec['hit1']:.1%} | {m_vec['hit3']:.1%} | {m_vec['hit5']:.1%} | {m_vec['mrr5']:.3f} | {m_vec['zh_to_en_hit5']:.1%} ({m_vec['zh_to_en_counts']}) |
-| **Hybrid（双语改写 + BM25 + 向量 + RRF 重排）** | **{m_hybrid['hit1']:.1%}** | **{m_hybrid['hit3']:.1%}** | **{m_hybrid['hit5']:.1%}** | **{m_hybrid['mrr5']:.3f}** | **{m_hybrid['zh_to_en_hit5']:.1%} ({m_hybrid['zh_to_en_counts']})** |
+| 纯多语言 Embedding 向量检索（384 维） | {m_vec['hit1']:.1%} | {m_vec['hit3']:.1%} | {m_vec['hit5']:.1%} | {m_vec['mrr5']:.3f} | {m_vec['zh_to_en_hit5']:.1%} ({m_vec['zh_to_en_counts']}) |
+| **Hybrid（BM25 + 多语言 Embedding + RRF 重排）** | **{m_hybrid['hit1']:.1%}** | **{m_hybrid['hit3']:.1%}** | **{m_hybrid['hit5']:.1%}** | **{m_hybrid['mrr5']:.3f}** | **{m_hybrid['zh_to_en_hit5']:.1%} ({m_hybrid['zh_to_en_counts']})** |
 
 ### Baseline（纯 BM25）漏召回样本
 {bm25_miss_lines}

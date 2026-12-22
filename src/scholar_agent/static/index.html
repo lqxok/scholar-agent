@@ -75,10 +75,10 @@
       <div class="card">
         <div class="row">
           <input id="ragInput" type="text" placeholder="输入中文或英文学术问题（如：深圳 275 个充电站用 Time-MoE 微调后误差降了多少？）" />
-          <select id="ragMode" style="flex:0 0 210px; min-width:170px;">
-            <option value="hybrid">Hybrid（双语改写+BM25+向量+RRF）</option>
+          <select id="ragMode" style="flex:0 0 240px; min-width:190px;">
+            <option value="hybrid">Hybrid（BM25+多语言Embedding+RRF）</option>
             <option value="bm25">Baseline（纯 BM25 关键词）</option>
-            <option value="vector">纯本地向量余弦相似度</option>
+            <option value="vector">纯多语言 Embedding（384 维）</option>
           </select>
           <button class="secondary" id="btnSearchOnly" onclick="runRagSearch()">仅看召回</button>
           <button class="primary" id="btnAskRag" onclick="runRagAsk()">RAG 问答 + 引用核验</button>
@@ -144,10 +144,10 @@
       runRagSearch();
     }
 
-    function renderHits(hits, expanded, mode) {
+    function renderHits(hits, embModel, mode) {
       const chips = `<div style="margin-top:12px; font-size:12.5px; color:var(--muted);">
         <span class="chip tag">模式: ${mode}</span>
-        <span>实际检索词：<code>${escapeHtml(expanded)}</code></span>
+        <span>向量模型：<code>${escapeHtml(embModel)}</code></span>
       </div>`;
       const cards = hits.map((h, i) => `
         <div class="hit-card">
@@ -176,7 +176,7 @@
         body: JSON.stringify({query: q, top_k: 5, mode})
       });
       const data = await res.json();
-      out.innerHTML = renderHits(data.hits, data.expanded_query, data.mode);
+      out.innerHTML = renderHits(data.hits, data.embedding_model, data.mode);
     }
 
     async function runRagAsk() {
@@ -200,7 +200,7 @@
           : `<span class="chip err">引用校验拦截 · 非法引用 [${v.invalid_ids.join(', ')}]</span>`;
         out.innerHTML = `<div style="margin-top:12px;">${badge}</div>
           <div class="answer-box">${escapeHtml(data.answer)}</div>`
-          + renderHits(data.hits, data.expanded_query, data.mode);
+          + renderHits(data.hits, data.embedding_model, data.mode);
       } catch (err) {
         out.innerHTML = `<p style="color:var(--err);">出错：${escapeHtml(err.message)}</p>`;
       } finally {

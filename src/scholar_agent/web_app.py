@@ -78,7 +78,7 @@ def create_app() -> FastAPI:
     app = FastAPI(title="ScholarAgent 科研文献深检与 RAG 综述工作台")
 
     core_papers = load_core_papers(DEDUP_GOLD_PATH, only_a=True) if DEDUP_GOLD_PATH.exists() else []
-    rag_engine = HybridLiteratureRAG(core_papers)
+    rag_engine = HybridLiteratureRAG(core_papers, cache_dir=PROJECT_ROOT / "data" / "processed")
     boundary_samples = _load_boundary_b_samples(limit=12)
     hitl_decisions: dict[str, str] = {}
 
@@ -92,6 +92,8 @@ def create_app() -> FastAPI:
             "status": "ok",
             "core_papers": len(core_papers),
             "rag_chunks": len(rag_engine.chunks),
+            "embedding_model": rag_engine.embedder.model_name,
+            "embedding_dim": rag_engine.embedding_dim,
         }
 
     @app.get("/api/overview")
@@ -121,10 +123,10 @@ def create_app() -> FastAPI:
 
     @app.post("/api/rag/search")
     def rag_search(req: RAGSearchRequest) -> dict[str, object]:
-        expanded, hits = rag_engine.search(req.query, top_k=req.top_k, mode=req.mode)
+        hits = rag_engine.search(req.query, top_k=req.top_k, mode=req.mode)
         return {
             "query": req.query,
-            "expanded_query": expanded,
+            "embedding_model": rag_engine.embedder.model_name,
             "mode": req.mode,
             "hits": [asdict(h) for h in hits],
         }
@@ -138,7 +140,7 @@ def create_app() -> FastAPI:
             raise HTTPException(status_code=500, detail=str(exc)) from exc
         return {
             "question": ans.question,
-            "expanded_query": ans.expanded_query,
+            "embedding_model": ans.embedding_model,
             "mode": ans.mode,
             "answer": ans.answer,
             "hits": [asdict(h) for h in ans.hits],

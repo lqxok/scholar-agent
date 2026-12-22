@@ -1,4 +1,4 @@
-"""Step 3 混合检索 RAG、防幻觉引用校验与 FastAPI Web 工作台单元测试。"""
+"""Step 3 多语言神经网络 Embedding 混合检索 RAG、防幻觉校验与 Web 工作台单元测试。"""
 
 from __future__ import annotations
 
@@ -6,17 +6,40 @@ import sys
 import unittest
 from pathlib import Path
 
+import numpy as np
 from fastapi.testclient import TestClient
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from scholar_agent.rag import (  # noqa: E402
+    DEFAULT_EMBEDDING_MODEL,
     HybridLiteratureRAG,
-    expand_query_bilingual,
     verify_citations,
 )
 from scholar_agent.web_app import create_app  # noqa: E402
+
+
+class FakeMultilingualEmbedder:
+    """确定性轻量测试编码器（用于秒级离线单测，模拟跨语种语义对齐）。"""
+
+    model_name = "fake-multilingual-test"
+
+    def embed(self, texts: list[str]) -> np.ndarray:
+        vecs = []
+        for t in texts:
+            low = t.lower()
+            v = np.array(
+                [
+                    1.0 if any(k in low for k in ("深圳", "充电", "shenzhen", "charging", "time-moe")) else 0.05,
+                    1.0 if any(k in low for k in ("分行业", "timesfm")) else 0.05,
+                    1.0 if any(k in low for k in ("数据中心", "制冷", "cooling", "hyperload")) else 0.05,
+                ],
+                dtype=np.float32,
+            )
+            v /= np.linalg.norm(v)
+            vecs.append(v)
+        return np.asarray(vecs, dtype=np.float32)
 
 
 class FakeAnswerLLM:
@@ -58,15 +81,18 @@ class Step3RAGAndWebTests(unittest.TestCase):
                 "abstract": "HyperLoad predicts cooling load for green data centers using cross-modality LLM representation.",
             },
         ]
-        self.rag = HybridLiteratureRAG(self.papers)
+        self.rag = HybridLiteratureRAG(self.papers, embedder=FakeMultilingualEmbedder())
 
-    def test_bilingual_hybrid_rag_retrieves_english_paper_for_chinese_query(self) -> None:
-        expanded = expand_query_bilingual("深圳电动汽车充电站微调")
-        self.assertIn("shenzhen", expanded.lower())
-        self.assertIn("electric vehicle", expanded.lower())
+    def test_hybrid_rag_retrieves_english_paper_for_chinese_query_without_glossary(self) -> None:
+        # 纯多语言向量模式：纯中文问句也能把对应英文论文 #2 排第一
+        vec_hits = self.rag.search("深圳电动汽车充电站负荷预测微调效果如何？", top_k=3, mode="vector")
+        self.assertEqual(vec_hits[0].paper_id, "2")
 
-        _, hits = self.rag.search("深圳电动汽车充电站负荷预测微调效果如何？", top_k=3, mode="hybrid")
+        # 混合模式（BM25 + 多语言向量 + RRF）：含模型专名时稳居第一，且父文档回溯返回完整摘要
+        hits = self.rag.search("深圳电动汽车充电站 Time-MoE 微调效果如何？", top_k=3, mode="hybrid")
         self.assertEqual(hits[0].paper_id, "2")
+        self.assertIn("0.26%", hits[0].snippet)
+        self.assertIn("21.3%", hits[0].snippet)
 
     def test_citation_verifier_passes_valid_and_catches_fabricated_ids(self) -> None:
         ok = verify_citations("深圳 275 个充电站误差降低 21.3% [#2]。", allowed_ids={"2", "129"})
@@ -89,13 +115,16 @@ class Step3RAGAndWebTests(unittest.TestCase):
         self.assertTrue(ans.verification.passed)
         self.assertEqual(ans.verification.valid_ids, ["2"])
 
-    def test_fastapi_workbench_endpoints(self) -> None:
+    def test_fastapi_workbench_endpoints_with_real_multilingual_embedding(self) -> None:
         app = create_app()
         with TestClient(app) as client:
             health = client.get("/api/health")
             self.assertEqual(health.status_code, 200)
-            self.assertEqual(health.json()["status"], "ok")
-            self.assertGreaterEqual(health.json()["core_papers"], 97)
+            body = health.json()
+            self.assertEqual(body["status"], "ok")
+            self.assertEqual(body["embedding_model"], DEFAULT_EMBEDDING_MODEL)
+            self.assertEqual(body["embedding_dim"], 384)
+            self.assertGreaterEqual(body["core_papers"], 97)
 
             home = client.get("/")
             self.assertEqual(home.status_code, 200)
